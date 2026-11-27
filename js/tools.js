@@ -311,6 +311,19 @@ $(document).ready(function() {
         e.preventDefault();
     });
 
+    $('.services-item-more-link a').click(function(e) {
+        $(this).parents().filter('.services-item').toggleClass('open');
+        e.preventDefault();
+    });
+
+    $('.service-company-list').each(function() {
+        const curSlider = $(this);
+        const swiper = new Swiper(curSlider.find('.swiper')[0], {
+            slidesPerView: 'auto',
+            freeMode: true,
+        });
+    });
+
 });
 
 $(window).on('load resize scroll', function() {
