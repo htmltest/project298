@@ -311,7 +311,7 @@ $(document).ready(function() {
         e.preventDefault();
     });
 
-    $('.services-item-more-link a').click(function(e) {
+    $('.services-item-more-link-inner').click(function(e) {
         $(this).parents().filter('.services-item').toggleClass('open');
         e.preventDefault();
     });

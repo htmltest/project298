@@ -634,16 +634,16 @@ header .burger-menu .container {display:flex; flex-grow:1; flex-direction:column
 
 .main-directions-wrapper {margin:40px 0 0 0}
 .main-directions {display:flex; gap:0 10px; background:url(../images/main-directions.jpg) no-repeat center; background-size:cover; border-radius:8px}
-.main-directions a {display:flex; flex:1; height:300px; position:relative; align-items:flex-end; padding:16px; color:var(--color-white); font-weight:600; font-size:14px; line-height:1.3em; text-transform:uppercase; letter-spacing:0.1em}
+.main-directions-item {display:flex; flex:1; height:300px; position:relative; align-items:flex-end; padding:16px; color:var(--color-white); font-weight:600; font-size:14px; line-height:1.3em; text-transform:uppercase; letter-spacing:0.1em}
 @media (min-width:1100px) {
-    .main-directions a:hover {color:var(--color-orange)}
+    a.main-directions-item:hover {color:var(--color-orange)}
 }
 .main-directions-item-border {position:absolute; left:-10px; top:0; bottom:0; width:8px; background:var(--color-white)}
-.main-directions a:first-child .main-directions-item-border {display:none}
+.main-directions-item:first-child .main-directions-item-border {display:none}
 .main-directions-item-border::before {content:""; position:absolute; width:8px; height:8px; bottom:0; right:100%; background-image:radial-gradient(circle at 0 0, transparent 8px, var(--color-white) 8px)}
 .main-directions-item-border::after {content:""; position:absolute; width:8px; height:8px; bottom:0; left:100%; background-image:radial-gradient(circle at 100% 0, transparent 8px, var(--color-white) 8px)}
 .main-directions-item-corner {position:absolute; left:-10px; top:0; bottom:0; width:8px}
-.main-directions a:first-child .main-directions-item-corner {display:none}
+.main-directions-item:first-child .main-directions-item-corner {display:none}
 .main-directions-item-corner::before {content:""; position:absolute; width:8px; height:8px; top:0; right:100%; background-image:radial-gradient(circle at 0 0, transparent 8px, var(--color-white) 8px); transform:scale(1, -1)}
 .main-directions-item-corner::after {content:""; position:absolute; width:8px; height:8px; top:0; left:100%; background-image:radial-gradient(circle at 100% 0, transparent 8px, var(--color-white) 8px); transform:scale(1, -1)}
 .main-directions-item-corner-right {display:none}
@@ -653,11 +653,11 @@ header .burger-menu .container {display:flex; flex-grow:1; flex-direction:column
     .main-directions-wrapper {margin:30px 0 0 0}
     .main-directions {flex-wrap:wrap; gap:10px; background-position:left center; position:relative}
     .main-directions::before {content:""; position:absolute; left:0; bottom:300px; right:0; height:10px; background:#FFFFFF}
-    .main-directions a {flex:0; min-width:calc(33.33% - 20px / 3); max-width:calc(33.33% - 20px / 3)}
-    .main-directions a:first-child .main-directions-item-border {display:block}
-    .main-directions a:first-child .main-directions-item-corner {display:block}
+    .main-directions-item {flex:0; min-width:calc(33.33% - 20px / 3); max-width:calc(33.33% - 20px / 3)}
+    .main-directions-item:first-child .main-directions-item-border {display:block}
+    .main-directions-item:first-child .main-directions-item-corner {display:block}
     .main-directions-item-corner-right {position:absolute; right:0; top:0; bottom:0; width:8px}
-    .main-directions a:nth-child(3) .main-directions-item-corner-right {display:block}
+    .main-directions-item:nth-child(3) .main-directions-item-corner-right {display:block}
     .main-directions-item-corner-right::after {content:""; position:absolute; width:8px; height:8px; bottom:0; left:100%; margin-left:-8px; background-image:radial-gradient(circle at 0 0, transparent 8px, var(--color-white) 8px)}
     .main-direction-fake {display:block; min-width:calc(33.33% - 20px / 3); max-width:calc(33.33% - 20px / 3); height:300px; background:#FFFFFF; position:relative}
     .main-direction-fake::before {content:""; position:absolute; left:-10px; top:0; bottom:0; width:10px; background:#FFFFFF}
@@ -667,7 +667,7 @@ header .burger-menu .container {display:flex; flex-grow:1; flex-direction:column
     .main-directions-wrapper {margin:20px -15px 0 -15px}
     .main-directions-wrapper .swiper-slide {width:auto; padding:0 15px}
     .main-directions {flex-wrap:nowrap; gap:10px 0}
-    .main-directions a {flex:0; min-width:227px; max-width:227px}
+    .main-directions-item {flex:0; min-width:227px; max-width:227px}
     .main-direction-fake {display:none}
 }
 
@@ -1095,7 +1095,10 @@ header .burger-menu .container {display:flex; flex-grow:1; flex-direction:column
 }
 
 .services {display:flex; flex-direction:column; gap:40px 0}
-.services-item {display:flex; align-items:center; background:var(--color-card-bg); border-radius:24px; justify-content:space-between}
+.services-item {display:flex; align-items:center; background:var(--color-card-bg); border-radius:24px; justify-content:space-between; transition-property:background, box-shadow; color:var(--color-main)}
+@media (min-width:1100px) {
+    .services-item:hover {background:var(--color-white); box-shadow:var(--shadow-card); color:var(--color-main)}
+}
 .services-item-content {height:100%; display:flex; flex-direction:column; gap:40px 0; padding:24px}
 .services-item-info {display:flex; flex-direction:column; gap:10px 0}
 .services-item-info-header {display:flex; flex-direction:column; gap:10px 0}
@@ -1127,13 +1130,13 @@ header .burger-menu .container {display:flex; flex-grow:1; flex-direction:column
     .services-item-pref svg {width:17px; height:17px; top:-2px}
     .services-item-bottom {display:flex; align-items:center; justify-content:space-between}
     .services-item-more-link {display:flex}
-    .services-item-more-link a {display:flex; align-items:center; gap:0 8px; line-height:1.2em}
-    .services-item-more-link a svg {min-width:10px; max-width:10px; height:6px; fill:var(--color-orange); transition-property:transform}
-    .services-item.open .services-item-more-link a svg {transform:rotate(-180deg)}
-    .services-item-more-link a span {border-bottom:1px dashed var(--color-orange)}
-    .services-item-more-link a span+span {display:none}
-    .services-item.open .services-item-more-link a span {display:none}
-    .services-item.open .services-item-more-link a span+span {display:block}
+    .services-item-more-link-inner {display:flex; align-items:center; gap:0 8px; line-height:1.2em}
+    .services-item-more-link-inner svg {min-width:10px; max-width:10px; height:6px; fill:var(--color-orange); transition-property:transform}
+    .services-item.open .services-item-more-link-inner svg {transform:rotate(-180deg)}
+    .services-item-more-link-inner span {border-bottom:1px dashed var(--color-orange)}
+    .services-item-more-link-inner span+span {display:none}
+    .services-item.open .services-item-more-link-inner span {display:none}
+    .services-item.open .services-item-more-link-inner span+span {display:block}
     .services-item-link .btn {min-width:168px}
 }
 
