@@ -324,6 +324,24 @@ $(document).ready(function() {
         });
     });
 
+    let isCookie = false;
+    const allCookie = document.cookie.split('; ');
+    for (var i = 0; i < allCookie.length; i++) {
+        const curCookie = allCookie[i].split('=');
+        if (curCookie[0] == 'cookieapply' && curCookie[1] == '1') {
+            isCookie = true;
+        }
+    }
+    if (!isCookie) {
+        $('.cookies-message').addClass('visible');
+    }
+
+    $('.cookies-message-close').click(function(e) {
+        document.cookie = 'cookieapply=1; path=/'
+        $('.cookies-message').fadeOut(500);
+        e.preventDefault();
+    });
+
 });
 
 $(window).on('load resize scroll', function() {

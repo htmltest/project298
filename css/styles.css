@@ -1510,7 +1510,8 @@ footer .container {display:flex; flex-direction:column; gap:40px 0; padding-top:
     .bottom-messages {left:15px; width:auto; margin:0; right:15px}
 }
 
-.cookies-message {padding:16px}
+.cookies-message {padding:16px; display:none}
+.cookies-message.visible {display:block}
 .cookies-message-content {display:flex; align-items:center; gap:36px 0}
 .cookies-message-text {font-size:13px; line-height:1.4em; width:100%; color:var(--color-title)}
 .cookies-message-close {min-width:76px; max-width:76px; padding:0; height:40px}
