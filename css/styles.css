@@ -626,10 +626,10 @@ header .burger-menu .container {display:flex; flex-grow:1; flex-direction:column
 
 @media (max-width:767px) {
     .main-services {margin:20px 0 0 0; gap:5px}
-    .main-services a {min-width:calc(50% - 2.5px); max-width:calc(50% - 2.5px); min-height:180px; padding:10px}
+    .main-services a {min-width:calc(50% - 2.5px); max-width:calc(50% - 2.5px); min-height:160px; padding:10px}
     .main-services-item-photo {height:100px}
     .main-services-item-content {gap:5px 0}
-    .main-services-item-anonce {font-size:13px; line-height:1.5em}
+    .main-services-item-anonce {display:none}
 }
 
 .main-directions-wrapper {margin:40px 0 0 0}
@@ -1141,32 +1141,33 @@ header .burger-menu .container {display:flex; flex-grow:1; flex-direction:column
 }
 
 .service-header {position:relative; height:540px; display:flex; align-items:center; padding:0 0 105px 0; margin:0 0 140px 0}
-.service-header-bg {position:absolute; inset:0; background:no-repeat center right; background-size:cover}
-.service-header-bg::before {content:""; position:absolute; inset:0; background:linear-gradient(90deg, #001F74 26.87%, rgba(0, 31, 116, 0) 66.46%)}
+.service-header-bg {position:absolute; inset:0; background:var(--color-card-buy) no-repeat center right; background-size:auto 100%}
+.service-header-bg-desktop {display:none}
 .service-header-bg-tablet {display:none}
 .service-header-bg-mobile {display:none}
 .service-header .container {position:relative; display:flex; flex-direction:column; gap:10px 0}
 .service-header h1 {margin:0; color:var(--color-white)}
-.service-header-anonce {max-width:523px; font-size:20px; line-height:1.3em; color:var(--color-white)}
+.service-header-anonce {max-width:595px; font-size:20px; line-height:1.3em; color:var(--color-white)}
 
 @media (max-width:1680px) {
-    .service-header {height:491px; padding:0 0 80px 0}
+    .service-header {height:395px; padding:0 0 80px 0}
+    .service-header-bg {display:none}
+    .service-header-bg-desktop {display:block; position:absolute; inset:0; background:var(--color-card-buy) no-repeat center; background-size:auto 100%}
 }
 
 @media (max-width:1099px) {
-    .service-header {height:395px; margin:0 0 100px 0}
-    .service-header-bg {display:none}
-    .service-header-bg-tablet {display:block; position:absolute; inset:0; background:no-repeat center right; background-size:cover}
-    .service-header-bg-tablet::before {content:""; position:absolute; inset:0; background:linear-gradient(90deg, #001F74 26.87%, rgba(0, 31, 116, 0) 66.46%)}
+    .service-header {height:600px; margin:0 0 100px 0; align-items:flex-end; padding:0 0 120px 0}
+    .service-header-bg-desktop {display:none}
+    .service-header-bg-tablet {display:block; position:absolute; inset:0; background:var(--color-card-buy) no-repeat center; background-size:auto 100%}
 }
 
 @media (max-width:767px) {
-    .service-header {height:356px; padding:0 0 90px 0; align-items:flex-end; margin:0 0 80px 0}
+    .service-header {height:440px; padding:0 0 90px 0; margin:0 0 80px 0}
     .service-header-bg-tablet {display:none}
-    .service-header-bg-mobile {display:block; position:absolute; inset:0; background:no-repeat center right; background-size:cover}
-    .service-header-bg-mobile::before {content:""; position:absolute; inset:0; background:linear-gradient(105.75deg, #001F74 5.46%, rgba(0, 31, 116, 0) 47.91%)}
-    .service-header h1 {font-size:36px; line-height:1.2em}
+    .service-header-bg-mobile {display:block; position:absolute; inset:0; background:var(--color-card-buy) no-repeat center; background-size:auto 100%}
+    .service-header h1 {font-size:30px; line-height:1.2em}
     .service-header-anonce {max-width:none; font-size:15px; line-height:1.3em}
+    .service-header-anonce br {display:none}
 }
 
 .service-widget {position:relative; margin:-220px -24px 140px -24px; padding:24px; background:var(--color-white); box-shadow:0px 0px 20px rgba(0, 31, 116, 0.1), 0px 0px 60px rgba(0, 31, 116, 0.2); border-radius:20px}
